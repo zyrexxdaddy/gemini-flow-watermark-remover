@@ -15,7 +15,7 @@ Once the exact subpixel alpha matte $\alpha(y, x)$ is known, the original underl
 $$I_{\text{original}} = \operatorname{clip}\left(\frac{I_{\text{watermarked}} - 255\,\alpha}{1 - \alpha},\; 0,\; 255\right)$$
 
 ### Auto-Detection of Both Badge Types
-Before touching any pixel, `clean_watermark.py` checks normalized Sobel gradient correlation and core luminance lift against both calibrated mattes (default `1376x768` coordinates scaled proportionally for other resolutions):
+Before touching any pixel, `clean_watermark.py` checks normalized Sobel gradient correlation and core luminance lift against both calibrated mattes (default `1376×768` coordinates scaled proportionally for other resolutions):
 1. **4-Pointed Spark Star** (`flow_star_alpha_1376x768.npy`, peak $\alpha \approx 0.302$ around `(1247, 639)`).
 2. **Rounded `AI` Pill Badge** (`flow_ai_pill_alpha_1376x768.npy`, peak $\alpha \approx 0.486$ around `(1319.5, 718)` with 1 px outer anti-alias rim heal).
 

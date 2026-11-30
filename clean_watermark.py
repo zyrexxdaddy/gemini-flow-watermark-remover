@@ -28,7 +28,7 @@ def _scale_roi(roi, w, h):
     if (h, w) == (768, 1376):
         return y0, y1, x0, x1
     sx, sy = w / 1376.0, h / 768.0
-    return int(round(y0 * sy)), int(round(y1 * sy)), int(round(x0 * sy)), int(round(x1 * sy))
+    return int(round(y0 * sy)), int(round(y1 * sy)), int(round(x0 * sx)), int(round(x1 * sx))
 
 
 def _detect_overlay(img_f32, roi, alpha):
@@ -47,9 +47,10 @@ def _detect_overlay(img_f32, roi, alpha):
     corr = num / den
 
     core = patch[a >= (0.85 * a.max())].mean() if np.any(a >= 0.85 * a.max()) else 0.0
-    ring = patch[a < 0.01].mean() if np.any(a < 0.01]) else 0.0
+    ring = patch[a < 0.01].mean() if np.any(a < 0.01) else 0.0
     lift = float(core - ring)
     return (corr > 0.18 and lift > 15.0), corr
+
 
 def _apply_reverse_alpha(out_f32, roi, alpha, heal_rim=False):
     y0, y1, x0, x1 = roi
